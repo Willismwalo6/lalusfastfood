@@ -110,6 +110,10 @@ $$("form[data-enquiry]").forEach(f=>f.addEventListener("submit",ev=>{
 }));
 
 $$("[data-list]").forEach(u=>u.innerHTML=MENU.find(c=>c.id===u.dataset.list).items.map(i=>`<li><span>${i.name}</span><span>${i.price}</span></li>`).join(""));
+const CATS=Object.fromEntries(MENU.map(c=>[c.id,c.name]));
+const card=i=>`<article class="card reveal">${i.img?`<div class="ph"><img src="img/${i.img}-s.webp" alt="${label(i)}" loading="lazy"></div>`:`<div class="ph type">${label(i)}</div>`}<h3>${label(i)}</h3><div class="row"><span><span class="eyebrow">${CATS[i.cat]}</span><b class="price">${ksh(i.price)}</b></span><button class="add" data-add="${i.id}">Add</button></div></article>`;
+$$("[data-cards]").forEach(e=>e.innerHTML=e.dataset.cards.split(" ").map(k=>card(ITEMS[k])).join(""));
+if($(".hero"))document.body.classList.add("has-hero");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 const reveal=(r=document)=>$$(".reveal",r).forEach(e=>io.observe(e));
 reveal();renderCart();

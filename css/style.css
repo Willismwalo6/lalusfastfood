@@ -37,14 +37,29 @@ nav a:hover,nav a[aria-current]{background-size:100% 1px}
 .btn b{display:inline-block;min-width:1.5em;margin-left:.3rem;background:var(--brass);border-radius:9px;letter-spacing:0}
 .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
 .burger i{display:block;width:24px;height:1.5px;background:var(--wine);margin:7px auto}
-/* hero */
-.hero{text-align:center;padding:2rem 0 4rem}
-.hero .intro{width:min(900px,100% - 2.5rem);margin-inline:auto}
-.hero .lead{margin-inline:auto} .hero .btns{justify-content:center;margin-bottom:3rem}
-.frame{position:relative;width:100%;height:clamp(300px,82vw,760px);overflow:hidden;background:var(--wine-d);isolation:isolate}
-.frame::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(28px) brightness(.55);z-index:-1}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.1s}
+/* hero: whole photo on the right, text on the left, blurred copy behind */
+.has-hero main{margin-top:0}
+.has-hero #header{position:absolute;inset:0 0 auto;z-index:5;color:var(--ivory)}
+.has-hero .strip{background:rgb(0 0 0/.35)}
+.has-hero .nav{border-bottom:1px solid rgb(248 243 233/.25)}
+.has-hero .nav .logo{color:var(--ivory);font-size:2.6rem} .has-hero .nav .logo small{color:#dfc48e}
+.has-hero .nav-actions .btn{background:var(--ivory);color:var(--wine);border-color:var(--ivory)} .has-hero .burger i{background:var(--ivory)}
+.hero{position:relative;overflow:hidden;background:var(--wine-d);color:var(--ivory);min-height:max(680px,100svh)}
+.hero .frame{position:absolute;inset:0;isolation:isolate}
+.frame::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(30px) brightness(.45);z-index:-1}
+.slide{position:absolute;top:150px;right:3%;width:54%;height:calc(100% - 190px);object-fit:contain;opacity:0;transition:opacity 1.1s;filter:drop-shadow(0 20px 40px #0008)}
 .slide.on{opacity:1}
+.hero .intro{position:relative;width:min(1280px,100% - 2.5rem);margin-inline:auto;padding:170px 0 40px}
+.hero .intro>*{max-width:min(520px,42vw)} .hero .lead{max-width:min(460px,42vw)}
+.hero h1 em,.hero .eyebrow{color:#dfc48e}
+.hero .btn:not(.ghost){background:var(--ivory);color:var(--wine);border-color:var(--ivory)}
+.dots{display:flex;gap:.5rem;margin-top:2.5rem}
+.dots button{width:30px;height:18px;border:0;background:linear-gradient(rgb(255 255 255/.3),rgb(255 255 255/.3)) center/100% 2px no-repeat;cursor:pointer}
+.dots button[aria-current=true]{background-image:linear-gradient(#dfc48e,#dfc48e)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{display:flex;flex-direction:column} .card .row{margin-top:auto} .card .row .eyebrow{display:block;margin:0 0 .2rem} .card h3{margin-bottom:.6rem}
+.dark .card .row{border-color:#fff3} .dark .card .price{color:#dfc48e} .dark .card .add{color:var(--ivory);border-color:var(--ivory)}
+.ph.tall{aspect-ratio:4/5}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;list-style:none;counter-reset:s}
 .steps li{border-top:1px solid var(--brass);padding-top:1rem;counter-increment:s}
 .steps li::before{content:"0" counter(s);font:italic 500 2.4rem var(--serif);color:var(--brass)}
@@ -144,3 +159,9 @@ dialog[open]{animation:fade .35s}
 .logo{font-size:1.8rem}.dish img{width:72px;height:72px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 .filters [aria-pressed=true]{background:var(--wine);color:var(--ivory)}
+@media(max-width:920px){.cards.four{grid-template-columns:1fr 1fr}
+.hero{min-height:0}.hero .frame{position:relative;height:calc(100vw + 100px)}
+.slide{top:140px;right:4%;width:92%;height:calc(100% - 160px)}
+.hero .intro{padding:1.5rem 0 3rem;background:none}.hero .intro>*,.hero .lead{max-width:none}
+.hero .frame::before{inset:-40px}}
+@media(max-width:560px){.cards,.cards.four{grid-template-columns:1fr 1fr;gap:1.6rem .8rem}.card h3{font-size:1.15rem}.card .row{flex-direction:column;align-items:flex-start;gap:.5rem}.card .add{width:100%}.card .eyebrow{letter-spacing:.1em;font-size:.6rem}}

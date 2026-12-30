@@ -15,8 +15,30 @@ const MENU = [
  ["weekend","Weekend Specials","Dabeli:150|Vada Pav:150|Pani Puri:300|Sev Puri:400|Dahi Puri:400|Bhel Puri:400|Veg Samosa:250|Paneer Samosa:300|Punjabi Samosa:300","Weekends only: Saturday and Sunday."],
  ["preorder","Pre-Order Food","Paneer Lapata:750|Topping Paneer:750|Paneer Malai Tikka:750:paneer-peshawari-tikka*|Paneer Kasturi Tikka Masala:800","Please order at least 2–3 hours in advance."],
  ["drinks","Refreshing Drinks","Passion Juice:300|Pineapple Juice:300|Watermelon Juice:300|Rose Falooda:700|Lime & Ginger Smoothie:300|Mango Smoothie:300"],
- ["milkshakes","Milkshakes","Vanilla:500:sweet-lassi*|Mango:500|Oreo:600|Twix:600"]
+ ["milkshakes","Milkshakes","Vanilla:500|Mango:500|Oreo:600|Twix:600"]
 ].map(([id,name,list,note])=>({id,name,note,items:list.split("|").map((s,i)=>{
   const [n,p,img=""]=s.split(":");
   return {id:id+"-"+i,cat:id,name:n,price:+p,img:img.replace("*",""),sim:img.endsWith("*")};
 })}));
+
+/* Stand-in photos, given in order to dishes without their own. Swap for real photos above (name:price:photo). */
+const FILL={
+ paneer:"paneer-butter-masala jalfrezi-paneer vegetable-patiala paneer-butter-masala matar-paneer paneer-butter-masala paneer-bhurji vegetable-patiala paneer-bhurji jalfrezi-paneer kofta matar-paneer paneer-peshawari-tikka saffron-paneer-tikka kofta",
+ starters:"plain-naan fulka-roti veg-spring-roll harabhara-kebab chips-sichuan paneer-peshawari-tikka saffron-paneer-tikka tikka-paneer chili-paneer-dry",
+ chinese:"american-corn chili-paneer-dry chili-paneer-dry crispy-chilli-mushroom corn-mushroom-in-chilli-soya-sauce corn-mushroom-in-chilli-soya-sauce chips-sichuan crispy-chilli-mushroom chili-paneer-dry burnt-garlic-noodle-clear-soup-veg burnt-garlic-noodle-clear-soup-veg matar-pulao matar-pulao",
+ sizzlers:"veg-sizzler veg-sizzler",
+ curries:"matar-paneer vegetable-patiala american-corn vegetable-patiala diwani-handi vegetable-patiala diwani-handi kofta vegetable-patiala jalfrezi-paneer matar-paneer jalfrezi-paneer vegetable-patiala",
+ fries:"chips chips-sichuan chips chips-sichuan chips",
+ pizza:"vegetable-pizza mushroom-pizza vegetable-pizza",
+ soups:"hot-and-sour-thick-soup-veg",
+ chapatis:"garlic-naan-turbo-naan butter-naan butter-naan plain-naan butter-naan lachha-paratha",
+ sandwiches:"veg-sandwich veg-sandwich cheese-finger veg-sandwich",
+ "south-indian":"diwani-handi fulka-roti lachha-paratha plain-naan fulka-roti lachha-paratha plain-naan fulka-roti lachha-paratha",
+ weekend:"veg-burger veg-burger tikki tikki tikki corn-mushroom-in-chilli-soya-sauce vegetable-cutlet veg-spring-roll vegetable-cutlet",
+ preorder:"paneer-butter-masala paneer-peshawari-tikka saffron-paneer-tikka"
+};
+MENU.forEach(c=>{
+  if(c.id==="drinks"||c.id==="milkshakes")return c.items.forEach(i=>i.img="");
+  const f=(FILL[c.id]||"").split(" ");let n=0;
+  c.items.forEach(i=>{if(!i.img){i.img=f[n++%f.length];i.sim=true}});
+});
