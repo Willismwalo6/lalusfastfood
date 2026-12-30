@@ -109,6 +109,7 @@ $$("form[data-enquiry]").forEach(f=>f.addEventListener("submit",ev=>{
   if(!err)location.href=wa([`*${f.dataset.enquiry}*`,...Object.entries(d).filter(([,v])=>v).map(([k,v])=>`${k[0].toUpperCase()+k.slice(1)}: ${v.replace("T"," ")}`)].join("\n"));
 }));
 
+$$("[data-list]").forEach(u=>u.innerHTML=MENU.find(c=>c.id===u.dataset.list).items.map(i=>`<li><span>${i.name}</span><span>${i.price}</span></li>`).join(""));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 const reveal=(r=document)=>$$(".reveal",r).forEach(e=>io.observe(e));
 reveal();renderCart();
@@ -116,6 +117,6 @@ reveal();renderCart();
 /* hero slideshow */
 const slides=$$(".slide");
 if(slides.length){const dots=$$(".dots button");let n=0,timer;
-  const go=i=>{n=i;slides.forEach((s,k)=>s.classList.toggle("on",k===n));dots.forEach((d,k)=>d.setAttribute("aria-current",k===n))};
+  const go=i=>{n=i;slides.forEach((s,k)=>s.classList.toggle("on",k===n));dots.forEach((d,k)=>d.setAttribute("aria-current",k===n));slides[n].loading="eager";$(".frame").style.setProperty("--bg",`url("${slides[n].src}")`)};
   const play=()=>{clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(()=>go((n+1)%slides.length),5000)};
   dots.forEach((d,k)=>d.onclick=()=>{go(k);play()});go(0);play();}
